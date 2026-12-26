@@ -23,6 +23,14 @@ button{cursor:pointer}
 <body>
 <style>
 header{padding:14px 16px 0}
+.hrow{max-width:1240px;margin:auto}
+.menu{display:flex;gap:10px;margin-bottom:10px}
+.menu a,.menu span{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;min-height:38px;padding:4px 10px;border-radius:9px;font-size:14px;font-weight:700;text-align:center;text-decoration:none;border:1px solid var(--teal);background:var(--card);color:var(--teal);line-height:1.2}
+.menu a[aria-current]{background:var(--teal);color:var(--bg)}
+.menu a:hover{filter:brightness(1.08)}
+.menu span{opacity:.5;cursor:default;border-style:dashed}
+.menu small{display:block;font-size:10px;font-weight:600}
+@media(max-width:640px){.menu{gap:6px}.menu a,.menu span{font-size:13px;padding:4px 6px}}
 .banner{position:relative;max-width:1240px;margin:auto;container-type:inline-size}
 .banner img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 2px 10px #0002}
 .ttl{margin-bottom:12px}
@@ -38,7 +46,14 @@ header{padding:14px 16px 0}
 .pick select{min-height:44px;font-size:16px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:#152222}
 </style>
 <header>
+<div class="hrow">
+<nav class="menu" aria-label="Courses">
+<a href="index.html" aria-current="page">IB Math 11</a>
+<span aria-disabled="true" title="Coming soon">Pre-Calc 12<small>coming soon</small></span>
+<span aria-disabled="true" title="Coming soon">Pre-Calc 11<small>coming soon</small></span>
+</nav>
 <div class="banner"><img src="banner.jpg" alt="Mr. Huang Math — IB Math 11 AA: SL" width="3000" height="800">
+</div>
 </div>
 <div class="band"><div class="in">
 <div class="ttl"><div class="kick">Worked solutions</div><h1 id="title">Choose a unit</h1>
