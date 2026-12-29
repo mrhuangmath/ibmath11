@@ -52,7 +52,6 @@ header{padding:14px 16px 0}
 <span aria-disabled="true" title="Coming soon">Precalc11<small>coming soon</small></span>
 <a href="https://mrhuangmath.github.io/precalc12">Precalc12</a>
 <a href="index.html" aria-current="page">IBMath11</a>
-<a href="https://mrhuangmath.github.io/mathvisuals/">Math Visuals</a>
 </nav>
 <div class="banner"><img src="banner.jpg" alt="Mr. Huang Math — IB Math 11 AA: SL" width="3000" height="800">
 </div>
@@ -122,6 +121,10 @@ aside{display:grid;gap:16px;position:sticky;top:12px}
 .ref.open{display:block}
 .ref h3{margin:0 0 6px;font-size:17px}
 .ref p{margin:0 0 6px}
+.vis{display:flex;flex-wrap:wrap;gap:8px}
+.vnote{margin:0 0 10px;color:var(--mute);font-size:14px}
+.vis a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:600;text-decoration:none}
+.vis a:hover{background:var(--teal);color:var(--bg)}
 .more .mq{font-size:17px;margin:4px 0 10px}
 .more button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font-weight:700}
 .more .ma{margin-top:10px;font-weight:600;display:none}
@@ -144,6 +147,7 @@ aside{display:grid;gap:16px;position:sticky;top:12px}
 </section>
 <aside>
 <div class="panel"><h2>Need a refresher?</h2><div class="helps" id="helps"></div><div class="ref" id="ref"></div></div>
+<div class="panel" id="vpanel" hidden><h2>Math Visuals</h2><p class="vnote">Short clips on the skills this question uses.</p><div class="vis" id="vis"></div></div>
 <div class="panel more"><h2>More practice</h2><div id="more"></div></div>
 </aside>
 </div>
@@ -301,6 +305,7 @@ function show(i, opts = {}){
   $('q').innerHTML = (P.l === 'Solution' ? '' : `<b>${esc(P.l.replace(/^([a-z])$/, '$1)'))}</b>`) + `<span>${tex(P.q)}</span>` + (P.fig ? `<div class="figw"><img class="fig" src="${P.fig}" alt="Diagram for part ${esc(P.l)}"></div>` : '');
   $('ans').innerHTML = line(P.a || P.s[P.s.length - 1][0]);
   $('steps').innerHTML = P.s.map(([m, w, g], k) => `<li><div class="sd"><b>Step ${k + 1}:</b> ${tex(w)}</div><div class="sm">${line(m)}</div>${g ? `<div class="sg">${plot(g)}</div>` : ''}</li>`).join('');
+  paintVis(u.id, Q.help);
   $('helps').innerHTML = Q.help.map(k => `<button aria-expanded="false" data-h="${k}">${tex(u.help[k].t)}</button>`).join('');
   $('ref').className = 'ref'; $('ref').innerHTML = '';
   $('more').innerHTML = `<p class="mq">${tex(Q.more.q)}</p><button id="bans">Show answer</button><p class="ma" id="ma">${tex(Q.more.a)}</p>`;
@@ -324,6 +329,21 @@ $('grid').onclick = e => { const c = e.target.closest('.chip'); if (c) show(find
 $('prev').onclick = () => show(cur - 1);
 $('next').onclick = () => show(cur + 1);
 $('up').onclick = () => { const c = document.querySelector('.chip[aria-current=true]'); go(document.querySelector('header .band')); c?.focus({preventScroll: true}); };
+const VURL = 'https://mrhuangmath.github.io/mathvisuals/#';
+const VT = {'square-and-square-root':'Square and Square Root','crossing-the-equal-sign':'Moving Terms: Add and Subtract',
+  'crossing-multiply-divide':'Moving Numbers: Multiply and Divide','reshuffling-terms':'Reshuffling Terms','switching-sides':'Switching Sides',
+  'clearing-fractions':'Clearing Fractions','finding-intercepts':'Finding the Intercepts'};
+const VIS = {
+  '4.fact':['crossing-the-equal-sign','reshuffling-terms'], '4.sqrt':['square-and-square-root'], '4.rad':['square-and-square-root'],
+  '4.lin':['crossing-the-equal-sign','crossing-multiply-divide'],
+  '5.inv':['switching-sides','crossing-multiply-divide'], '5.ratinv':['crossing-the-equal-sign','crossing-multiply-divide'],
+  '5.icpt':['finding-intercepts'], '5.rateq':['clearing-fractions'],
+  '7.solve':['crossing-multiply-divide'],
+  '9.solve':['crossing-the-equal-sign','crossing-multiply-divide'], '9.quad':['reshuffling-terms']
+};
+const paintVis = (uid, keys) => { const fs = [...new Set(keys.flatMap(k => VIS[uid + '.' + k] || []))];
+  $('vpanel').hidden = !fs.length;
+  $('vis').innerHTML = fs.map(f => `<a href="${VURL}${f}" target="_blank" rel="noopener">▶ ${VT[f]}</a>`).join(''); };
 $('helps').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const open = b.getAttribute('aria-expanded') === 'true';
